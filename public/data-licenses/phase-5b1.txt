@@ -1,0 +1,8 @@
+Phase 5B.1 circuit data
+The mapped pit geometry incorporates OpenStreetMap data (c) OpenStreetMap contributors.
+Pit geometry and its source transformations are available under the Open Database License 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+The loop outlines are from bacinger/f1-circuits. The included monza-geometry.txt
+contains the upstream MIT notice, which applies to that dataset.
+phase-5b1-circuit-data.json contains the projected geographic data used by the app.

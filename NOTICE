@@ -1,0 +1,19 @@
+PITWALL 1.0 source preview
+
+Copyright 2026 Kenny Chu. All rights reserved for the PITWALL name, wordmark,
+three-blade mark, Kenny monogram, creator signature and project artwork except
+where a separate notice says otherwise.
+
+The original PITWALL software and documentation in this directory are licensed
+under the Apache License, Version 2.0. See LICENSE.
+
+This notice does not grant trademark rights or permission to use PITWALL branding
+to suggest endorsement, affiliation or sponsorship. The included landing artwork,
+branding SVG and documentation screenshots are provided with this PITWALL source
+preview for project discussion. Their use outside this project requires separate
+permission from the project owner.
+
+Third-party code, data and notices remain subject to their own licenses. See
+THIRD_PARTY_NOTICES.md. The 23 unresolved third-party or source-dependent runtime
+files are deliberately excluded from this preview and are not licensed by this
+release.

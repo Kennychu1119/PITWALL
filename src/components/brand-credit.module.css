@@ -1,0 +1,123 @@
+.lockup {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.signature {
+  display: inline-flex;
+  color: #bac6b7;
+  font: 600 8px/1.2 Arial, sans-serif;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.face {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.signature strong {
+  color: #eeefe2;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .075em;
+}
+
+.signature:focus-visible { outline: 1px solid #c6f447; outline-offset: 3px; }
+
+.monogram {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  background: url("/branding/kenny-monogram.svg") center / contain no-repeat;
+}
+
+.type { display: grid; }
+.type > span { grid-area: 1 / 1; align-self: center; }
+.full strong { margin-inline-start: 2px; }
+.short { display: none; }
+
+.garage .face,
+.landing .face {
+  overflow: hidden;
+  padding: 3px 9px 3px 5px;
+  border: 1px solid #bac9a835;
+  border-radius: 8px;
+  background:
+    radial-gradient(ellipse at 12% -45%, #ebf9dc2b, transparent 70%),
+    linear-gradient(168deg, #a4bd9617 0%, transparent 46%, #0a0d0aae 100%),
+    #161e18a8;
+  box-shadow: inset 0 1px #edf7dc24, inset 0 -1px #a0b79014, 0 2px 5px #0003;
+  backdrop-filter: blur(12px) saturate(125%);
+}
+
+.garage .monogram,
+.landing .monogram {
+  width: 18px;
+  height: 18px;
+}
+
+.garage .face::before,
+.landing .face::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 29%, #c6f44715 47%, #f5ffe138 50%, #d9eaba16 54%, transparent 68%);
+  transform: translateX(-110%);
+}
+
+.colophon {
+  color: inherit;
+  font: 600 10px/1.4 var(--mono, Consolas, monospace);
+  white-space: nowrap;
+}
+
+@media (min-width: 1240px) {
+  .lockup { flex-direction: row; align-items: center; gap: 14px; }
+  .signature { font-size: 9px; }
+  .signature strong { font-size: 11px; }
+}
+
+@media (min-width: 1240px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :is(.landing, .garage) .face {
+    clip-path: inset(0 max(0px, 100% - 80px) 0 0 round 8px);
+    transition: clip-path .42s cubic-bezier(.22, .73, .24, 1);
+  }
+
+  :is(.landing, .garage):is(:hover, :focus-visible) .face {
+    clip-path: inset(0 0 0 0 round 8px);
+  }
+
+  :is(.landing, .garage) .short { display: block; }
+  :is(.landing, .garage) .full { opacity: 0; transform: translateX(-6px); }
+  :is(.landing, .garage):is(:hover, :focus-visible) .short { opacity: 0; transform: translateX(5px); }
+  :is(.landing, .garage):is(:hover, :focus-visible) .full { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .type > span { transition: opacity .28s ease, transform .36s cubic-bezier(.2, .7, .2, 1); }
+  .landing .monogram { animation: signature-in .58s .15s cubic-bezier(.2, .7, .2, 1) both; }
+  :is(.garage, .landing):is(:hover, :focus-visible) .face::before {
+    transform: translateX(110%);
+    transition: transform .74s ease-out;
+  }
+
+  @keyframes signature-in {
+    from { opacity: 0; transform: translateX(-3px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
+
+@media (forced-colors: active) {
+  .signature strong { color: inherit; }
+  .monogram { forced-color-adjust: none; background-color: #141a15; }
+}

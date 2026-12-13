@@ -1,0 +1,12 @@
+[build]
+  command = "node scripts/prepare-netlify-inputs.mjs && npm run build"
+  publish = ".next"
+
+[build.environment]
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[functions]
+  included_files = [
+    "qa/phase-5d2b1/geometry/{monza,silverstone,suzuka}.json",
+    "qa/phase-5d2i/race-{0,4,6,endurance}.json",
+  ]

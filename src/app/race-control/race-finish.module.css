@@ -1,0 +1,113 @@
+.finish {
+  --finish-accent: #c6f447;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 12px;
+  pointer-events: none;
+  color: #f0f0e1;
+  background: #070c08a3;
+}
+.finish[open] { display: grid; place-items: center; }
+.card {
+  position: relative;
+  z-index: 2;
+  width: min(680px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  isolation: isolate;
+  padding: clamp(23px, 6vw, 54px);
+  border: 1px solid color-mix(in srgb, var(--finish-accent) 44%, #536154);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #e6ffe516, #fff0 27%),
+    linear-gradient(140deg, color-mix(in srgb, var(--team-finish) 18%, #1b241c), #0b100e 69%);
+  box-shadow: inset 0 1px 1px #f3ffe54d, 0 25px 100px #000a;
+  animation: enter .34s cubic-bezier(.2,.75,.2,1) both;
+}
+.finish[data-outcome="winner"] { --finish-accent: #f5cf74; }
+.finish[data-outcome="podium"] { --finish-accent: #e5edc3; }
+.finish[data-outcome="retired"] { --finish-accent: #c0c8bf; }
+.flag {
+  position: absolute;
+  z-index: -1;
+  inset: -60% -30% 10% 35%;
+  opacity: .23;
+  background: conic-gradient(#e7eed3 25%, #293629 0 50%, #e7eed3 0 75%, #293629 0) 0 0 / 48px 48px;
+  mask-image: linear-gradient(116deg, transparent 8%, #000 63%, transparent 100%);
+  transform: skew(-21deg) rotate(-10deg);
+  animation: flag .3s cubic-bezier(.17,.86,.28,1) both;
+}
+.finish[data-outcome="retired"] .flag { opacity: .1; }
+.circuit { display: flex; align-items: center; gap: 9px; text-transform: uppercase; font: 700 12px var(--font-mono); letter-spacing: .1em; }
+.circuit span { color: var(--finish-accent); }
+.card h2 {
+  margin: 10px 0 18px;
+  color: var(--finish-accent);
+  text-transform: uppercase;
+  font: 900 clamp(38px, 9vw, 83px)/.93 "Impact", "Arial Narrow", sans-serif;
+  font-style: italic;
+  letter-spacing: -.035em;
+  animation: position-in .55s .16s both;
+}
+.positions { display: grid; gap: 9px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.positions > div {
+  display: grid; gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid #c2cdbc45;
+  border-left: 3px solid var(--team-finish);
+  background: #0a130ec9;
+  animation: position-in .48s .3s both;
+}
+.positions > div + div { animation-delay: .41s; }
+.positions strong { color: var(--finish-accent); font: 800 clamp(21px, 5vw, 38px)/1 var(--font-mono, monospace); }
+.positions span { overflow-wrap: anywhere; }
+.skip { margin-top: 16px; min-height: 36px; padding: 0 10px; cursor: pointer; border: 1px solid #ceefb051; border-radius: 6px; pointer-events: auto; }
+.skip:hover { border-color: var(--finish-accent); }
+.shower, .symbols { position: absolute; pointer-events: none; }
+.shower { inset: 0; overflow: hidden; }
+.logo {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: var(--size);
+  height: var(--size);
+  color: #eeefe2;
+  animation: logo-fall var(--duration) var(--delay) linear both;
+}
+.logo[data-depth="near"] { z-index: 1; }
+.logo[data-tone="accent"] { color: var(--finish-accent); }
+.logo[data-tone="silver"] { color: #bac8ce; }
+.logo[data-tone="lime"] { color: #c6f447; }
+.logo[data-tone="team"] { color: color-mix(in srgb, var(--team-finish) 47%, #eeefe2); }
+@media (max-width: 650px) {
+  .logo[data-mobile="false"] { display: none; }
+  .logo { width: calc(var(--size) * .78); height: calc(var(--size) * .78); }
+}
+@keyframes enter { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes flag { from { clip-path: inset(0 0 0 100%); translate: 30% 0; } to { clip-path: inset(0); translate: 0 0; } }
+@keyframes position-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+@keyframes logo-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -14px, 0) rotate(var(--rotation)) scale(.6);
+  }
+  13% { opacity: var(--opacity); }
+  28% {
+    transform: translate3d(calc(-50% + var(--drift) * .48), calc(var(--travel) * .13), 0)
+      rotate(calc(var(--rotation) + var(--turn) * .26));
+  }
+  72% { opacity: var(--opacity); }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% + var(--drift)), var(--travel), 0)
+      rotate(calc(var(--rotation) + var(--turn))) scale(.91);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .finish { display: none !important; } }

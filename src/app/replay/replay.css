@@ -1,0 +1,61 @@
+.replay-page { display:grid; gap:20px; min-width:0; }
+.replay-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.replay-heading h1 { display:flex; align-items:center; gap:12px; margin:9px 0; font-size:32px; letter-spacing:-1px; }
+.replay-heading p,.replay-empty p { color:#929f9a; font-size:14px; line-height:1.7; }
+.replay-source,.replay-transport,.replay-driver { padding:20px; min-width:0; }
+.replay-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.replay-actions button { display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+.replay-actions .secondary-button { padding:11px 14px; border:1px solid #35413a; border-radius:7px; background:#19221e; color:#d6ddd8; font-size:12px; }
+.replay-page button:disabled { opacity:.4; cursor:not-allowed; }
+.replay-notice { color:#a6b6aa; font-size:12px; line-height:1.65; margin:14px 0 0; }
+.replay-error { color:#ffa7a7; overflow-wrap:anywhere; font-size:13px; }
+.replay-progress { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; color:#c1f27b; font-size:12px; }
+.replay-import { display:grid; gap:10px; margin-top:15px; font-size:12px; }
+.replay-page textarea { width:100%; min-height:120px; max-height:260px; resize:vertical; border:1px solid #3a483e; border-radius:6px; background:#0b110f; color:#bfcac1; padding:12px; font:11px/1.5 var(--font-mono),monospace; }
+.replay-export { margin-top:14px; font-size:12px; color:#acb7af; }
+.replay-status { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; border-left:3px solid #b9ed6b; padding:14px 18px; background:#19221b; font:11px/1.5 var(--font-mono),monospace; color:#b9ed6b; }
+.replay-status.is-caution { color:#f3cf78; border-color:#f3cf78; background:#282519; }
+.replay-stage { display:grid; grid-template-columns:290px minmax(0,1fr); gap:18px; align-items:start; }
+.replay-circuit { min-width:0; }
+.replay-circuit .engine-monitor { min-width:0; }
+.replay-camera { padding:12px 0; justify-content:flex-end; }
+.replay-speeds { display:flex; gap:4px; padding:4px; background:#0b100e; border:1px solid #303b33; border-radius:7px; }
+.replay-speeds button,.replay-filters button { border:0; background:transparent; color:#a8b4ac; border-radius:4px; padding:8px 10px; font-size:12px; }
+.replay-speeds button[aria-pressed=true],.replay-filters button[aria-pressed=true] { color:#ceef9c; background:#2b3921; }
+.replay-scrub-label { display:flex; justify-content:space-between; gap:10px; font-size:12px; color:#c4cfc6; margin:24px 0 8px; }
+.replay-scrub-label span { color:#98a59b; font-family:var(--font-mono),monospace; }
+#replay-scrubber { width:100%; accent-color:#c1f27b; cursor:pointer; }
+.replay-markers { position:relative; height:24px; margin:0 6px 12px; }
+.replay-markers button { position:absolute; top:0; transform:translateX(-50%); width:12px; height:22px; display:grid; place-items:center; background:transparent; border:0; }
+.replay-markers i { display:block; width:3px; height:9px; border-radius:2px; background:#72886b; }
+.replay-markers button:hover i,.replay-markers button:focus-visible i { background:#c1f27b; height:16px; }
+.replay-jumps label { display:flex; align-items:center; gap:8px; color:#8e9e92; font-size:12px; }
+.replay-jumps input { width:85px; padding:9px; border:1px solid #354338; background:#0e1511; border-radius:5px; color:#d6e0d7; font:12px var(--font-mono),monospace; }
+.replay-detail-grid { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:18px; align-items:start; }
+.replay-filters { display:flex; flex-wrap:wrap; gap:4px; padding:12px; border-bottom:1px solid #29342d; }
+.replay-filters button { font-size:10px; letter-spacing:.5px; }
+.replay-events { min-width:0; }
+.replay-events ol { list-style:none; padding:0; margin:0; max-height:620px; overflow-y:auto; }
+.replay-events li { padding:12px 15px; border-bottom:1px solid #243027; }
+.replay-events li.is-future { background:#111815; }
+.replay-event-jump { display:grid; grid-template-columns:56px minmax(0,1fr); gap:10px; width:100%; background:none; border:0; color:#c9d3cb; text-align:left; padding:3px 0; }
+.replay-event-jump strong { display:block; font-size:11px; letter-spacing:.65px; }
+.replay-event-jump b { display:block; font:12px var(--font-mono),monospace; color:#c7e3aa; margin:5px 0; }
+.replay-event-jump small { display:block; font-size:11px; line-height:1.5; color:#8e9d92; overflow-wrap:anywhere; }
+.replay-event-tick { font:11px var(--font-mono),monospace; color:#9db48f; }
+.replay-watch { margin:9px 0 0 66px; border:0; background:#23301c; color:#c1ed93; border-radius:4px; padding:8px 10px; font-size:10px; letter-spacing:.6px; }
+.replay-pagination { padding:15px; justify-content:space-between; font:11px var(--font-mono),monospace; color:#929e95; }
+.replay-inspection { display:grid; gap:18px; min-width:0; }
+.replay-driver h2 { font-size:30px; margin:14px 0; letter-spacing:1px; }
+.replay-driver h2 small { font-size:14px; color:#899d8e; }
+.replay-metrics { display:grid; grid-template-columns:1fr 1fr; gap:18px 12px; margin-bottom:18px; }
+.replay-metrics span { font-size:11px; color:#96a99d; }
+.replay-metrics b { display:block; font:12px var(--font-mono),monospace; color:#d1dfd4; margin-top:7px; overflow-wrap:anywhere; }
+.replay-driver details { font-size:12px; margin-top:14px; }
+.replay-driver pre { overflow:auto; max-height:280px; font-size:10px; background:#0c120f; padding:10px; }
+.replay-inspection .battle-cards { grid-template-columns:1fr; }
+.replay-empty { text-align:center; padding:80px 25px; color:#9bb682; }
+.replay-empty h2 { margin:20px 0 10px; color:#d8e1d9; }
+.replay-disclosure { color:#85938a; font-size:11px; line-height:1.7; overflow-wrap:anywhere; }
+@media(max-width:1100px) { .replay-stage { grid-template-columns:250px minmax(0,1fr); } }
+@media(max-width:800px) { .replay-stage,.replay-detail-grid { grid-template-columns:1fr; } .replay-circuit { grid-row:1; } .replay-heading { align-items:flex-start; } .replay-heading h1 { font-size:26px; } .replay-heading > a { max-width:110px; text-align:right; } .replay-actions { gap:8px; } .replay-source,.replay-transport,.replay-driver { padding:14px; } .replay-status { gap:8px; padding:12px; } .replay-status > * { flex-basis:45%; } .replay-speeds button { min-width:40px; } .replay-jumps label { flex-basis:50%; } .replay-events ol { max-height:460px; } .replay-scrub-label { align-items:start; } .replay-scrub-label span { text-align:right; } }
